@@ -1,0 +1,33 @@
+# =========================
+# ANDROID STUDIO & GRADLE
+# =========================
+*.iml
+.gradle
+/local.properties
+/.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+
+*/build/
+
+# =========================
+# VISUAL STUDIO & .NET MAUI
+# =========================
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+.vs/
+*.user
+*.suo
+*.dbmdl
+*.jfm
+*.pfx
+*.publishsettings
+
+# Mac
+.DS_Store
+
+**/google-services.json

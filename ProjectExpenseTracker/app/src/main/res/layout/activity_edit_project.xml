@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_marginTop="60dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <EditText 
+            android:id="@+id/edtProjectId" 
+            android:layout_width="match_parent" 
+            android:layout_height="wrap_content" 
+            android:hint="Project ID" 
+            android:layout_marginBottom="16dp"
+            android:enabled="false"
+            android:alpha="0.6"/>
+            
+        <EditText android:id="@+id/edtProjectName" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Project Name" android:layout_marginBottom="16dp"/>
+        <EditText android:id="@+id/edtDescription" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Description" android:layout_marginBottom="16dp"/>
+        <EditText android:id="@+id/edtManager" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Manager" android:layout_marginBottom="16dp"/>
+        <EditText android:id="@+id/edtBudget" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Budget" android:inputType="numberDecimal" android:layout_marginBottom="16dp"/>
+
+        <EditText android:id="@+id/edtDepartment" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Department" android:layout_marginBottom="16dp"/>
+        <EditText android:id="@+id/edtSpecialNotes" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Special Notes" android:layout_marginBottom="16dp"/>
+
+        <EditText android:id="@+id/edtStartDate" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Start Date" android:focusable="false" android:layout_marginBottom="16dp"/>
+        <EditText android:id="@+id/edtEndDate" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="End Date" android:focusable="false" android:layout_marginBottom="16dp"/>
+
+        <Spinner android:id="@+id/spinnerStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="24dp"/>
+
+        <Button
+            android:id="@+id/btnUpdate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="UPDATE PROJECT" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ExpenseTrackerUserApp.ProjectDetailPage"
+             Title="Project Details">
+
+    <Grid RowDefinitions="*">
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="15">
+
+                <VerticalStackLayout Spacing="4">
+                    <Label x:Name="lblProjectId" FontSize="13" FontAttributes="Bold" TextColor="DeepSkyBlue" />
+                    <Label x:Name="lblName" FontSize="26" TextColor="DeepSkyBlue" FontAttributes="Bold" Margin="0,0,0,5" />
+
+                    <HorizontalStackLayout Spacing="5">
+                        <Label Text="Manager:" FontAttributes="Bold" FontSize="15" />
+                        <Label x:Name="lblManager" TextColor="Gray" FontSize="15" />
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="5">
+                        <Label Text="Department:" FontAttributes="Bold" FontSize="15" />
+                        <Label x:Name="lblDepartment" FontSize="15" />
+                    </HorizontalStackLayout>
+
+                    <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto" ColumnSpacing="10" RowSpacing="5" Margin="0,5">
+                        <HorizontalStackLayout Grid.Row="0" Grid.Column="0" Spacing="5">
+                            <Label Text="Status:" FontAttributes="Bold" />
+                            <Label x:Name="lblStatus" TextColor="DarkGreen" />
+                        </HorizontalStackLayout>
+
+                        <HorizontalStackLayout Grid.Row="0" Grid.Column="1" Spacing="2">
+                            <Label Text="Budget:" FontAttributes="Bold" />
+                            <Label x:Name="lblBudget" FontAttributes="Bold" />
+                            <Label Text="$" FontAttributes="Bold" />
+                        </HorizontalStackLayout>
+
+                        <Label Grid.Row="1" Grid.Column="0" x:Name="lblStart" FontSize="12" TextColor="DimGray" />
+                        <Label Grid.Row="1" Grid.Column="1" x:Name="lblEnd" FontSize="12" TextColor="DimGray" />
+                    </Grid>
+                </VerticalStackLayout>
+
+                <Frame BackgroundColor="#F9F9F9" BorderColor="#EEE" Padding="15" CornerRadius="8">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Description" FontAttributes="Bold" FontSize="16" />
+                        <Label x:Name="lblDescription" FontSize="14" LineBreakMode="WordWrap" TextColor="#333" />
+
+                        <BoxView HeightRequest="1" Color="#DDD" Margin="0,5" />
+
+                        <Label x:Name="lblSpecialNotes"
+                               FontSize="13"
+                               FontAttributes="Italic"
+                               TextColor="#E67E22"
+                               LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <BoxView HeightRequest="1.5" Color="DeepSkyBlue" Margin="0,5" />
+
+                <Label Text="Expenses History" FontAttributes="Bold" FontSize="20" />
+
+                <VerticalStackLayout x:Name="ExpensesContainer" 
+                                     BindableLayout.ItemsSource="{Binding Source={x:Reference ExpensesList}, Path=ItemsSource}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Padding="15" Margin="0,8" HasShadow="True" BorderColor="#DDEEFF" CornerRadius="12">
+                                <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto, Auto, Auto">
+
+                                    <HorizontalStackLayout Grid.Row="0" Grid.Column="0" Spacing="4" VerticalOptions="Center">
+                                        <Label Text="{Binding amount}" FontSize="18" FontAttributes="Bold" TextColor="DarkGreen" />
+                                        <Label Text="{Binding currency}" FontSize="14" FontAttributes="Bold" TextColor="DarkGreen" VerticalOptions="Center"/>
+                                    </HorizontalStackLayout>
+
+                                    <Label Grid.Row="0" Grid.Column="1" Text="{Binding date}" FontSize="12" TextColor="Gray" VerticalOptions="Center" />
+
+                                    <HorizontalStackLayout Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Spacing="10" Margin="0,5">
+                                        <Label Text="{Binding type, StringFormat='Type: {0}'}" FontSize="13" />
+                                        <Label Text="|" TextColor="#DDD" />
+                                        <Label Text="{Binding payment_method, StringFormat='Via: {0}'}" FontSize="13" />
+                                    </HorizontalStackLayout>
+
+                                    <Label Grid.Row="2" Grid.Column="0" FontSize="13">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="Requester: " FontAttributes="Bold" />
+                                                <Span Text="{Binding requester}" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+
+                                    <Label Grid.Row="2" Grid.Column="1" Text="{Binding status}" FontSize="12" FontAttributes="Bold" TextColor="OrangeRed" />
+
+                                    <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" 
+                                           Text="{Binding added_by, StringFormat='System Log: Added by {0}'}" 
+                                           FontSize="11" TextColor="Silver" Margin="0,5,0,0" />
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <CollectionView x:Name="ExpensesList" IsVisible="False" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ExpenseTrackerUserApp.FavoritePage"
+             Title="My Favorites">
+
+    <VerticalStackLayout Padding="20" Spacing="10">
+        <Label Text="Favorite Projects" 
+               FontSize="24" FontAttributes="Bold" 
+               TextColor="DeepSkyBlue" HorizontalOptions="Center" 
+               Margin="0,0,0,10"/>
+
+        <CollectionView x:Name="FavoriteList" SelectionMode="None"
+                        EmptyView="No favorite projects found.">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="15" Margin="0,5" HasShadow="True" BorderColor="#EEE" CornerRadius="12">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="{Binding name}" FontSize="18" FontAttributes="Bold" TextColor="DeepSkyBlue" />
+
+                            <Label Text="{Binding manager, StringFormat='Manager: {0}'}" FontSize="13" TextColor="Gray" />
+
+                            <Label Text="{Binding description, StringFormat='Description: {0}'}" 
+                                   FontSize="13" LineBreakMode="WordWrap" />
+
+                            <Label Text="{Binding special_notes, StringFormat='Note: {0}'}" 
+                                   FontSize="13" FontAttributes="Italic" TextColor="DimGray" 
+                                   LineBreakMode="WordWrap" />
+
+                            <HorizontalStackLayout Spacing="20" Margin="0,5,0,0">
+                                <Label Text="{Binding status, StringFormat='Status: {0}'}" FontSize="12" FontAttributes="Bold" />
+                                <Label Text="{Binding budget, StringFormat='Budget: {0}'}" FontSize="12" TextColor="DarkGreen" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

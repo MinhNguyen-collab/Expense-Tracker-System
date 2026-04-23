@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ExpenseTrackerUserApp.MainPage"
+             Title="Project List">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Favorites" Clicked="OnViewFavoritesClicked" />
+    </ContentPage.ToolbarItems>
+
+    <VerticalStackLayout Padding="15" Spacing="10">
+        <Label Text="Select Project" 
+               FontSize="24" 
+               FontAttributes="Bold" 
+               HorizontalOptions="Center" 
+               TextColor="DeepSkyBlue"
+               Margin="0,0,0,5"/>
+
+        <SearchBar x:Name="searchBar"
+                   Placeholder="Search project name..."
+                   TextChanged="OnSearchTextChanged"
+                   BackgroundColor="White"
+                   Margin="0,0,0,5" />
+
+        <CollectionView x:Name="ProjectList" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="12" Margin="0,5" HasShadow="True" BorderColor="#EEE" CornerRadius="12">
+                        <Grid ColumnDefinitions="*, Auto, Auto, Auto" ColumnSpacing="5" VerticalOptions="Center">
+
+                            <VerticalStackLayout Grid.Column="0" VerticalOptions="Center" Spacing="2">
+                                <Label Text="{Binding name}" 
+                                       FontAttributes="Bold" 
+                                       FontSize="15" 
+                                       TextColor="#333"
+                                       LineBreakMode="TailTruncation" />
+                                <Label Text="{Binding manager}" 
+                                       TextColor="Gray" 
+                                       FontSize="11" />
+                            </VerticalStackLayout>
+
+                            <Button Grid.Column="1"
+                                    Text="Details"
+                                    Clicked="OnViewProjectClicked"
+                                    CommandParameter="{Binding .}"
+                                    HeightRequest="38"
+                                    FontSize="11"
+                                    Padding="8,0"
+                                    BackgroundColor="DeepSkyBlue"
+                                    TextColor="White" />
+
+                            <Button Grid.Column="2"
+                                    Text="Add Expense"
+                                    Clicked="OnAddExpenseClicked"
+                                    CommandParameter="{Binding .}"
+                                    HeightRequest="38"
+                                    FontSize="11"
+                                    Padding="10,0"
+                                    BackgroundColor="#28a745"
+                                    TextColor="White" />
+
+                            <Button Grid.Column="3"
+                                    Text="★"
+                                    Clicked="OnFavoriteClicked"
+                                    CommandParameter="{Binding .}"
+                                    TextColor="{Binding FavoriteColor}"
+                                    BackgroundColor="Transparent"
+                                    FontSize="20"
+                                    Padding="2"
+                                    WidthRequest="35"
+                                    VerticalOptions="Center" />
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>
